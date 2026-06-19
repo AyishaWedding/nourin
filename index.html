@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayisha & Shabin — Wedding Invitation</title>
+  <!-- Google Fonts for Modern Luxury Typography -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&family=Great+Vibes&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Twinkling Stars & Drifting Petals Canvas Background -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- 3D Animated Butterflies -->
+  <div class="butterfly bf-rose" style="animation-delay: 0s;">
+    <div class="wing left"></div>
+    <div class="wing right"></div>
+  </div>
+  <div class="butterfly bf-gold" style="animation-delay: 9s;">
+    <div class="wing left"></div>
+    <div class="wing right"></div>
+  </div>
+  <div class="butterfly bf-lavender" style="animation-delay: 18s;">
+    <div class="wing left"></div>
+    <div class="wing right"></div>
+  </div>
+
+  <!-- ══════════════════ 1. MOONRISE OPENING EXPERIENCE ══════════════════ -->
+  <div id="moonrise-screen">
+    <!-- Starfield is drawn by the background stars-canvas -->
+    <div class="moonrise-stage">
+      <!-- Aesthetic SVG Floral Wreath instead of Crescent Moon -->
+      <div class="floral-wreath" id="main-wreath">
+        <svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1">
+          <!-- Leaf branch 1 -->
+          <path d="M 50 85 C 25 80, 15 55, 25 30 C 30 20, 45 15, 50 15" stroke-linecap="round" />
+          <path d="M 23 65 C 18 63, 16 57, 21 54 C 26 51, 28 57, 23 65" fill="currentColor" />
+          <path d="M 20 48 C 14 47, 12 41, 18 38 C 24 35, 25 42, 20 48" fill="currentColor" />
+          <path d="M 28 32 C 23 29, 23 22, 29 21 C 35 20, 34 28, 28 32" fill="currentColor" />
+          <path d="M 40 20 C 37 15, 40 9, 46 11 C 52 13, 47 19, 40 20" fill="currentColor" />
+
+          <!-- Leaf branch 2 -->
+          <path d="M 50 85 C 75 80, 85 55, 75 30 C 70 20, 55 15, 50 15" stroke-linecap="round" />
+          <path d="M 77 65 C 82 63, 84 57, 79 54 C 74 51, 72 57, 77 65" fill="currentColor" />
+          <path d="M 80 48 C 86 47, 88 41, 82 38 C 76 35, 75 42, 80 48" fill="currentColor" />
+          <path d="M 72 32 C 77 29, 77 22, 71 21 C 65 20, 66 28, 72 32" fill="currentColor" />
+          <path d="M 60 20 C 63 15, 60 9, 54 11 C 48 13, 53 19, 60 20" fill="currentColor" />
+
+          <!-- Tiny central flower or dot -->
+          <circle cx="50" cy="15" r="2.5" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="moonrise-content">
+      <div class="m-dua">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="m-names">Ayisha <span class="amp">&amp;</span> Shabin</div>
+      <p class="m-tagline">"Two hearts, one beautiful journey."</p>
+      <button id="enter-btn" onclick="enterExperience()">
+        Enter Our Wedding Story
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════ BACKGROUND NASHEED CONTROLLER ══════════════════ -->
+  <div class="music-widget hidden" id="music-container">
+    <audio id="bg-audio" src="tere_ishq_mein.m4a" loop></audio>
+    <button id="music-toggle-btn" class="music-btn" onclick="toggleMusic()">
+      <!-- Play icon -->
+      <svg class="music-icon" id="music-icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.5">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <!-- Mute icon -->
+      <svg class="music-icon hidden" id="music-icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.5">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ══════════════════ MAIN CONTENT ══════════════════ -->
+  <div id="main-content" class="hidden">
+
+    <!-- ══════════════════ 2. FULLSCREEN HERO ══════════════════ -->
+    <section id="hero">
+      <div class="hero-bg-container">
+        <!-- Parallax / Blurred Edge Couple portrait -->
+        <div class="hero-couple-img" style="background-image: url('galary/photo11.JPG?v=2');"></div>
+        <div class="hero-radial-vignette"></div>
+      </div>
+
+      <!-- Floating Glassmorphic Card -->
+      <div class="hero-glass-card reveal">
+        <div class="hg-eyebrow">IN SHA ALLAH // THE WEDDING OF</div>
+        <h1 class="hg-title">AYISHA &amp; SHABIN</h1>
+        <div class="hg-divider">✦ ✦ ✦</div>
+
+        <div class="hg-details">
+          <div class="hg-row">
+            <span class="hg-label">DATE</span>
+            <span class="hg-value">22 NOVEMBER 2026 (SUNDAY)</span>
+          </div>
+          <div class="hg-row">
+            <span class="hg-label">TIME</span>
+            <span class="hg-value">12:00 PM // NIKAH CEREMONY</span>
+          </div>
+          <div class="hg-row">
+            <span class="hg-label">VENUE</span>
+            <span class="hg-value">Konthalapally Auditorium, Thodupuzha</span>
+          </div>
+        </div>
+
+        <!-- COUNTDOWN -->
+        <div class="hg-countdown" id="countdown-wrap">
+          <div class="hg-cd-box">
+            <span id="days">00</span>
+            <label>Days</label>
+          </div>
+          <div class="hg-cd-sep">:</div>
+          <div class="hg-cd-box">
+            <span id="hours">00</span>
+            <label>Hours</label>
+          </div>
+          <div class="hg-cd-sep">:</div>
+          <div class="hg-cd-box">
+            <span id="minutes">00</span>
+            <label>Min</label>
+          </div>
+          <div class="hg-cd-sep">:</div>
+          <div class="hg-cd-box">
+            <span id="seconds">00</span>
+            <label>Sec</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 3. INTERACTIVE TIMELINE ══════════════════ -->
+    <section id="timeline-section" class="section">
+      <div class="section-inner">
+        <div class="eyebrow reveal">Our Story</div>
+        <h2 class="sec-title reveal">Journey Timeline</h2>
+        <div class="ornament reveal">✦ ✦ ✦</div>
+
+        <div class="timeline-container">
+          <div class="timeline-vertical-line"></div>
+
+          <!-- Node 1: First Meeting -->
+          <div class="timeline-node reveal left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-panel">
+              <div class="node-icon">✨</div>
+              <h3 class="node-title">First Meeting</h3>
+              <p class="node-text">A destined moment when two paths crossed, laying the silent foundation of a beautiful
+                future.</p>
+              <div class="node-img-wrap">
+                <img src="galary/photo4.JPG" alt="First Meeting" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 2: Friendship -->
+          <div class="timeline-node reveal right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-panel">
+              <div class="node-icon">✨</div>
+              <h3 class="node-title">Friendship</h3>
+              <p class="node-text">Growing in mutual respect and understanding, strengthening their connection every
+                single day.</p>
+              <div class="node-img-wrap">
+                <img src="galary/photo3.JPG?v=2" alt="Friendship" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 3: Engagement -->
+          <div class="timeline-node reveal left">
+            <div class="timeline-dot"></div>
+            <div class="timeline-panel">
+              <div class="node-icon">✨</div>
+              <h3 class="node-title">Engagement</h3>
+              <p class="node-text">Formalizing our commitment before Allah and family, pledging our hands in marriage.
+              </p>
+              <div class="node-img-wrap">
+                <img src="galary/photo11.JPG" alt="Engagement Setup" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Node 4: Nikah Day -->
+          <div class="timeline-node reveal right">
+            <div class="timeline-dot"></div>
+            <div class="timeline-panel">
+              <div class="node-icon">💍</div>
+              <h3 class="node-title">Nikah Day</h3>
+              <p class="node-text">The covenant of a lifetime. The official beginning of forever under the blessings of
+                our parents.</p>
+              <div class="node-date-badge">22 NOVEMBER 2026</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 4. ELEGANT FAMILY SECTIONS ══════════════════ -->
+    <section id="family-section" class="section section-alt">
+      <div class="section-inner">
+        <div class="eyebrow reveal">With Blessings</div>
+        <h2 class="sec-title reveal">The Families</h2>
+        <div class="ornament reveal">✦ ✦ ✦</div>
+
+        <div class="family-grid">
+          <!-- Bride's Family -->
+          <div class="glass-card family-card reveal">
+            <div class="fam-title">BRIDE'S FAMILY</div>
+            <div class="fam-names">
+              <h3>Mr. Sameer Vazhayil</h3>
+              <span class="fam-and">&amp;</span>
+              <h3>Mrs. Shakeela TA</h3>
+            </div>
+            <div class="fam-footer">Vazhayil (H), Edavetty P O</div>
+          </div>
+
+          <!-- Groom's Family -->
+          <div class="glass-card family-card reveal">
+            <div class="fam-title">GROOM'S FAMILY</div>
+            <div class="fam-names">
+              <h3>Mr. Shajahan KM</h3>
+              <span class="fam-and">&amp;</span>
+              <h3>Mrs. Naseera</h3>
+            </div>
+            <div class="fam-footer">Kunnumpuram (H), Edavetty P O</div>
+          </div>
+        </div>
+
+        <!-- Scrolling Carousel for Compliments -->
+        <div class="carousel-container reveal">
+          <h4 class="carousel-title">With Best Compliments</h4>
+          <div class="carousel-track-wrap">
+            <div class="carousel-track" id="compliments-track">
+              <!-- Dynamically populated via JS loops for infinite scroll -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 5. MASONRY STORY GALLERY ══════════════════ -->
+    <section id="gallery-section" class="section">
+      <div class="section-inner">
+        <div class="eyebrow reveal">Moments</div>
+        <h2 class="sec-title reveal">Story Gallery</h2>
+        <div class="ornament reveal">✦ ✦ ✦</div>
+
+        <!-- Category filters -->
+        <div class="gallery-filters reveal">
+          <button class="filter-btn active" onclick="filterGallery('all')">ALL</button>
+          <button class="filter-btn" onclick="filterGallery('engagement')">ENGAGEMENT</button>
+          <button class="filter-btn" onclick="filterGallery('portraits')">PORTRAITS</button>
+          <button class="filter-btn" onclick="filterGallery('family')">MOMENTS</button>
+        </div>
+
+        <!-- Pinterest-style Masonry grid layout -->
+        <div class="masonry-grid reveal">
+          <!-- Item 1 -->
+          <div class="masonry-item engagement reveal" onclick="openLightbox(0)">
+            <img src="galary/photo1.JPG" alt="Engagement Setup" loading="lazy">
+            <div class="masonry-caption">Engagement Easel</div>
+          </div>
+          <!-- Item 2 -->
+          <div class="masonry-item portraits reveal" onclick="openLightbox(1)">
+            <img src="galary/photo2.JPG" alt="Bride Portrait" loading="lazy">
+            <div class="masonry-caption">Ayisha</div>
+          </div>
+          <!-- Item 3 -->
+          <div class="masonry-item portraits reveal" onclick="openLightbox(2)">
+            <img src="galary/photo3.JPG" alt="Couple Portrait" loading="lazy">
+            <div class="masonry-caption">Together</div>
+          </div>
+          <!-- Item 4 -->
+          <div class="masonry-item engagement reveal" onclick="openLightbox(3)">
+            <img src="galary/photo4.JPG" alt="Couple Portraits Walk" loading="lazy">
+            <div class="masonry-caption">Walking Together</div>
+          </div>
+          <!-- Item 5 -->
+          <div class="masonry-item family reveal" onclick="openLightbox(4)">
+            <img src="galary/photo5.JPG" alt="Holding Hands detail" loading="lazy">
+            <div class="masonry-caption">Bound Forever</div>
+          </div>
+          <!-- Item 6 -->
+          <div class="masonry-item portraits reveal" onclick="openLightbox(5)">
+            <img src="galary/photo6.JPG" alt="Groom Portrait" loading="lazy">
+            <div class="masonry-caption">Shabin</div>
+          </div>
+          <!-- Item 7 -->
+          <div class="masonry-item engagement reveal" onclick="openLightbox(6)">
+            <img src="galary/photo11.JPG" alt="Engagement Couple Landscape" loading="lazy">
+            <div class="masonry-caption">Engagement Ceremony</div>
+          </div>
+          <!-- Item 8 -->
+          <div class="masonry-item portraits reveal" onclick="openLightbox(7)">
+            <img src="galary/FD FILMS (3).jpeg" alt="Couple Gazing Landscape" loading="lazy">
+            <div class="masonry-caption">Loving Glance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 6. INTERACTIVE LOCATION CARD ══════════════════ -->
+    <section id="venue" class="section section-alt">
+      <div class="section-inner">
+        <div class="eyebrow reveal">Location Details</div>
+        <h2 class="sec-title reveal">Venue Experience</h2>
+        <div class="ornament reveal">✦ ✦ ✦</div>
+
+        <div class="venue-card-premium reveal">
+          <div class="vc-top-gradient"></div>
+
+          <div class="vc-content">
+            <div class="vc-icon">🕌</div>
+            <h3 class="vc-name">Konthalapally Auditorium</h3>
+            <p class="vc-address">Kalayanthani, near Konthalapalli Mosque &amp; Darga<br>Thodupuzha, Idukki, Kerala</p>
+
+            <div class="vc-details">
+              <div class="vc-stat">
+                <span class="vc-stat-lbl">TOWN CENTER</span>
+                <span class="vc-stat-val">Thodupuzha (5 km)</span>
+              </div>
+              <div class="vc-stat">
+                <span class="vc-stat-lbl">AIRPORT</span>
+                <span class="vc-stat-val">Cochin International (58 km)</span>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="vc-actions">
+              <a href="https://maps.app.goo.gl/k5tnFtj8jiW1MxmHA?g_st=ic" target="_blank" rel="noopener"
+                class="vc-btn primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                Navigate
+              </a>
+
+              <a href="tel:+919961743230" class="vc-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.59 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.56a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                Call Family
+              </a>
+
+              <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ayisha+%26+Shabin+Nikah+Ceremony&dates=20261122T063000Z/20261122T103000Z&details=You+are+cordially+invited+to+attend+the+Nikah+Ceremony+of+Ayisha+%26+Shabin.+Venue:+Konthalapally+Auditorium,+Kalayanthani.+Time:+12:00+PM.&location=Konthalapally+Auditorium,+Kalayanthani,+Thodupuzha&sf=true&output=xml"
+                target="_blank" rel="noopener" class="vc-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                Add To Calendar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 7. RSVP STEP WIZARD ══════════════════ -->
+    <section id="rsvp-section" class="section">
+      <div class="section-inner">
+        <div class="eyebrow reveal">R.S.V.P</div>
+        <h2 class="sec-title reveal">Guest Experience</h2>
+        <div class="ornament reveal">✦ ✦ ✦</div>
+
+        <div class="rsvp-wizard-card reveal">
+          <canvas id="confetti-canvas"></canvas>
+
+          <!-- Indicator Steps -->
+          <div class="wizard-steps-indicator">
+            <div class="step-dot active" id="dot-1">1</div>
+            <div class="step-line" id="line-1"></div>
+            <div class="step-dot" id="dot-2">2</div>
+            <div class="step-line" id="line-2"></div>
+            <div class="step-dot" id="dot-3">3</div>
+          </div>
+
+          <form id="rsvp-wizard-form" onsubmit="event.preventDefault()">
+            <!-- STEP 1: ATTENDANCE -->
+            <div class="wizard-step active" id="step-panel-1">
+              <h3 class="wizard-step-title">Will you attend?</h3>
+              <p class="wizard-step-sub">Select your attendance response to continue.</p>
+
+              <div class="custom-radio-group">
+                <label class="custom-radio-card">
+                  <input type="radio" name="attendance" value="yes" checked onchange="handleAttendanceChange('yes')">
+                  <div class="radio-card-content">
+                    <span class="radio-icon">🌸</span>
+                    <span class="radio-lbl">Happily Attending</span>
+                  </div>
+                </label>
+
+                <label class="custom-radio-card">
+                  <input type="radio" name="attendance" value="no" onchange="handleAttendanceChange('no')">
+                  <div class="radio-card-content">
+                    <span class="radio-icon">🤍</span>
+                    <span class="radio-lbl">Sending Blessings</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="wizard-nav-row">
+                <div></div>
+                <button type="button" class="wizard-btn primary" onclick="nextWizardStep(2)">Next Step</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: GUEST DETAILS & COUNT -->
+            <div class="wizard-step" id="step-panel-2">
+              <h3 class="wizard-step-title">Your Details</h3>
+              <p class="wizard-step-sub">Please fill out your name and the size of your group.</p>
+
+              <div class="form-group">
+                <label for="w-name">Your Full Name</label>
+                <input type="text" id="w-name" required placeholder="Enter your name">
+              </div>
+
+              <div class="form-group" id="w-guest-count-group">
+                <label for="w-guests">How many of you are joining?</label>
+                <select id="w-guests">
+                  <option value="1">1 Person</option>
+                  <option value="2">2 People</option>
+                  <option value="3">3 People</option>
+                  <option value="4">4 People</option>
+                  <option value="5">5+ People</option>
+                </select>
+              </div>
+
+              <div class="wizard-nav-row">
+                <button type="button" class="wizard-btn" onclick="prevWizardStep(1)">Back</button>
+                <button type="button" class="wizard-btn primary" onclick="validateStep2()">Next Step</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: SPECIAL WISHES -->
+            <div class="wizard-step" id="step-panel-3">
+              <h3 class="wizard-step-title">Special Wishes</h3>
+              <p class="wizard-step-sub">Write a personal blessing or warm wishes for the couple.</p>
+
+              <div class="form-group">
+                <label for="w-wishes">Wishes & Message</label>
+                <textarea id="w-wishes" placeholder="Send your warm prayers and congratulations..."></textarea>
+              </div>
+
+              <div class="wizard-nav-row">
+                <button type="button" class="wizard-btn" onclick="prevWizardStep(2)">Back</button>
+                <button type="button" class="wizard-btn primary" onclick="submitWizard()">Submit RSVP</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: SUCCESS PANEL -->
+            <div class="wizard-step text-center" id="step-panel-4">
+              <div class="success-blessing-icon">🕊️</div>
+              <h3 class="wizard-step-title success-headline">Thank You</h3>
+              <p class="success-message-text">Your response has been recorded.</p>
+              <p class="success-message-sub" id="w-success-message">We look forward to celebrating with you.</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Guest Responses Database Toggler (Admin view) -->
+        <div class="reveal text-center" style="margin-top: 30px;">
+          <div class="rsvp-admin-toggle" onclick="toggleAdminPanel()">
+            Show Guest Responses
+          </div>
+        </div>
+
+        <div id="rsvp-admin-panel" class="rsvp-admin-panel hidden">
+          <h3>Guest RSVP Responses</h3>
+          <div id="rsvp-list" class="rsvp-list">
+            <p>No RSVPs submitted yet.</p>
+          </div>
+          <button onclick="clearRSVPs()" class="clear-btn">Clear All Responses</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════ 8. FINAL BLESSING ══════════════════ -->
+    <section id="blessings-section" class="section text-center">
+      <div class="section-inner blessings-inner">
+        <p class="final-blessing-quote reveal">
+          "May Allah bless this union with love, mercy, happiness and endless barakah."
+        </p>
+        <div class="final-ornament reveal">✦ ✦ ✦</div>
+        <h3 class="final-names reveal">Ayisha &amp; Shabin</h3>
+        <p class="final-date reveal">22 November 2026</p>
+
+        <div class="final-moon-wrap reveal">
+          <!-- Elegant SVG Floral branch separator instead of moon -->
+          <div class="final-floral-branch">
+            <svg viewBox="0 0 100 30" width="160" height="48" fill="none" stroke="currentColor" stroke-width="1">
+              <path d="M 10 15 Q 50 5, 90 15" stroke-linecap="round" />
+              <path d="M 50 10 C 50 5, 55 5, 55 10 C 55 15, 50 15, 50 10" fill="currentColor" />
+              <path d="M 35 12 C 32 8, 36 6, 39 9 C 42 12, 38 15, 35 12" fill="currentColor" />
+              <path d="M 65 12 C 68 8, 64 6, 61 9 C 58 12, 62 15, 65 12" fill="currentColor" />
+              <circle cx="50" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <p class="footer-dua">JazakAllah Khair for celebrating with us 🤍</p>
+    </footer>
+
+  </div><!-- /main-content -->
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+    <button class="lightbox-prev" onclick="changeLightboxImage(-1, event)">&#10094;</button>
+    <img class="lightbox-content" id="lightbox-img" alt="Enlarged Photo">
+    <button class="lightbox-next" onclick="changeLightboxImage(1, event)">&#10095;</button>
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
